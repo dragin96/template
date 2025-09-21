@@ -42,3 +42,9 @@ coverage/
 tmp/
 temp/
 dist/
+# Release artifacts
+*.zip
+dist/
+
+# Build artifacts
+build/

@@ -1,0 +1,49 @@
+name: Release Chrome Extension
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '22'
+        cache: 'npm'
+        
+    - name: Install dependencies
+      run: npm ci
+      
+    - name: Build extension
+      run: npm run build
+      
+    - name: Create release ZIP
+      run: |
+        cd dist
+        zip -r ../chrome-extension-${{ github.ref_name }}.zip .
+        cd ..
+        
+    - name: Create GitHub Release
+      uses: softprops/action-gh-release@v1
+      with:
+        files: chrome-extension-${{ github.ref_name }}.zip
+        generate_release_notes: true
+        draft: false
+        prerelease: false
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        
+    - name: Upload to Chrome Web Store (optional)
+      if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+      run: |
+        echo "🚀 Для автоматической публикации в Chrome Web Store настройте Chrome Web Store API"
+        echo "📦 Архив готов: chrome-extension-${{ github.ref_name }}.zip"
+        echo "🔗 Загрузите вручную: https://chrome.google.com/webstore/devconsole/"
