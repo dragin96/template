@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Chrome Extension Template",
+  "version": "1.0.0",
+  "description": "Минимальный каркас для создания Chrome расширений",
+  "action": {
+    "default_popup": "index.html",
+    "default_title": "Chrome Extension Template"
+  },
+  "options_page": "options.html",
+  "background": {
+    "service_worker": "assets/background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["assets/content.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "permissions": ["storage", "activeTab"]
+}
