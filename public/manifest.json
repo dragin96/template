@@ -19,5 +19,8 @@
       "run_at": "document_end"
     }
   ],
-  "permissions": ["storage", "activeTab"]
+  "permissions": ["storage", "activeTab", "cookies", "scripting"],
+  "host_permissions": [
+    "https://runit.hexlet.ru/*"
+  ]
 }

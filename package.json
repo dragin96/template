@@ -10,15 +10,16 @@
     "package": "npm run build && npm run zip",
     "zip": "cd dist && zip -r ../chrome-extension.zip . && cd ..",
     "version:patch": "npm version patch && npm run update-manifest",
-    "version:minor": "npm version minor && npm run update-manifest", 
+    "version:minor": "npm version minor && npm run update-manifest",
     "version:major": "npm version major && npm run update-manifest",
     "update-manifest": "node scripts/update-manifest.js",
     "prepare-release": "npm run build && npm run zip && echo 'Release ready: chrome-extension.zip'"
   },
   "dependencies": {
-    "@mui/material": "^7.2.0",
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
+    "@faker-js/faker": "^10.0.0",
+    "@mui/material": "^7.2.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0"
   },
